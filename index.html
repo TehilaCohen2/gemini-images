@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הורדת תמונות מ-Gemini</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="" width="56" height="56">
+    <div>
+      <h1>הורדת תמונות מ־<bdi>Gemini</bdi></h1>
+      <p class="sub">כל התמונות מקישור שיתוף, ישר למחשב. בלי התקנה.</p>
+    </div>
+  </header>
+
+  <section class="card" id="setup" hidden aria-labelledby="setup-title">
+    <h2 id="setup-title">הגדרה חד־פעמית</h2>
+    <p>התוסף מפעיל הורדה במאגר <bdi dir="ltr">GitHub</bdi> הפרטי שלך, ולכן צריך מפתח גישה אחד:</p>
+    <ol class="steps">
+      <li>לפתוח את <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">יצירת מפתח ב־<bdi>GitHub</bdi></a>.</li>
+      <li>שם: <bdi dir="ltr">gemini-images</bdi>. תוקף: לבחירתך.</li>
+      <li><b><bdi dir="ltr">Repository access</bdi></b>: <bdi dir="ltr">Only select repositories</bdi> ← <bdi dir="ltr">pilpilon-dl</bdi>.</li>
+      <li><b><bdi dir="ltr">Permissions</bdi></b>: <bdi dir="ltr">Actions</bdi> = <bdi dir="ltr">Read and write</bdi>, <bdi dir="ltr">Contents</bdi> = <bdi dir="ltr">Read-only</bdi>.</li>
+      <li>ללחוץ <bdi dir="ltr">Generate token</bdi>, להעתיק ולהדביק כאן:</li>
+    </ol>
+    <label for="token" class="label">מפתח גישה</label>
+    <input id="token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+    <label for="repo" class="label">מאגר</label>
+    <input id="repo" type="text" dir="ltr" spellcheck="false" value="TehilaCohen2/pilpilon-dl">
+    <p id="setup-err" class="err" role="alert"></p>
+    <button type="button" id="saveSetup" class="btn">שמירה</button>
+    <p class="hint">המפתח נשמר רק בדפדפן במחשב הזה, ולא נשלח לשום מקום חוץ מ־<bdi dir="ltr">GitHub</bdi>.</p>
+  </section>
+
+  <form class="card" id="form" novalidate hidden>
+    <label for="url" class="label">קישור השיתוף מ־<bdi>Gemini</bdi></label>
+    <input id="url" type="url" dir="ltr" spellcheck="false" placeholder="https://gemini.google.com/share/..." aria-describedby="url-err">
+    <p id="url-err" class="err" role="alert"></p>
+
+    <label for="name" class="label">שם לקבצים <span class="hint">לא חובה</span></label>
+    <input id="name" type="text" placeholder="לדוגמה: pilpilon">
+
+    <button type="submit" id="go" class="btn">הורדת התמונות</button>
+
+    <ol id="progress" class="progress" hidden aria-live="polite">
+      <li data-step="send">שליחת הבקשה ל־<bdi>GitHub</bdi></li>
+      <li data-step="run">הורדת התמונות בשרת <span class="hint">(בערך חצי דקה)</span></li>
+      <li data-step="fetch">קבלת הקובץ הנעול</li>
+      <li data-step="save">פתיחה ושמירה במחשב</li>
+    </ol>
+    <p id="status" class="status" role="status"></p>
+    <div id="thumbs" class="thumbs"></div>
+    <button type="button" id="saveAll" class="again" hidden>שמירת כל התמונות שוב</button>
+    <p id="dlNote" class="note" hidden>אם הדפדפן שואל אם לאפשר הורדה של כמה קבצים, צריך לאשר. אפשר גם ללחוץ על כל תמונה כדי לשמור אותה.</p>
+  </form>
+
+  <p class="foot"><button type="button" id="openSetup" class="link">הגדרות</button></p>
+</main>
+<script src="zip-full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
